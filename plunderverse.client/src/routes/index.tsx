@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { BookOpen, Compass, Dices, Image, Rocket } from 'lucide-react'
+import { lazy, Suspense } from 'react'
 import type { ReactElement } from 'react'
 
 import bridge from '#/assets/bridge.webp'
@@ -11,21 +12,31 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '#/components/base/dialog'
-import { ComponentCatalog } from '#/components/dev/component-catalog'
 
 export const Route = createFileRoute('/')({ component: Home })
+
+const ComponentCatalog = import.meta.env.DEV
+  ? lazy(async () => {
+      const catalog = await import('#/components/dev/component-catalog')
+      return { default: catalog.ComponentCatalog }
+    })
+  : null
 
 const features = [
   { icon: Dices, label: '2d6 Skill Checks' },
   { icon: Image, label: 'Dynamic Scene Art' },
   { icon: BookOpen, label: 'Open Narrative' },
 ]
-
+2
 function Home() {
   return (
     <>
       <HomeMockup />
-      {import.meta.env.DEV && <ComponentCatalog />}
+      {ComponentCatalog && (
+        <Suspense fallback={null}>
+          <ComponentCatalog />
+        </Suspense>
+      )}
     </>
   )
 }

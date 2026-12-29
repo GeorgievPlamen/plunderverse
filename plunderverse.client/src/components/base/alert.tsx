@@ -4,13 +4,15 @@ import type { VariantProps } from 'class-variance-authority'
 import { cn } from 'cn'
 
 const alertVariants = cva(
-  'relative grid w-full grid-cols-[0_1fr] items-start gap-y-0.5 rounded-lg border px-4 py-3 text-sm has-[>svg]:grid-cols-[calc(var(--spacing)*4)_1fr] has-[>svg]:gap-x-3 [&>svg]:size-4 [&>svg]:translate-y-0.5 [&>svg]:text-current',
+  'grid w-full grid-cols-[0_minmax(0,1fr)] items-start gap-y-1 rounded-md border bg-surface px-4 py-3 wrap-anywhere has-[>svg]:grid-cols-[1.25rem_minmax(0,1fr)] has-[>svg]:gap-x-3 [&>svg]:size-5',
   {
     variants: {
       variant: {
-        default: 'bg-card text-card-foreground',
-        destructive:
-          'bg-card text-destructive *:data-[slot=alert-description]:text-destructive/90 [&>svg]:text-current',
+        default: 'text-foreground',
+        info: 'text-foreground [&>svg]:text-info',
+        success: 'border-success/50 text-foreground [&>svg]:text-success',
+        warning: 'border-warning/60 text-warning',
+        destructive: 'border-destructive/60 text-destructive',
       },
     },
     defaultVariants: {
@@ -21,13 +23,14 @@ const alertVariants = cva(
 
 function Alert({
   className,
-  variant,
+  variant = 'default',
   ...props
 }: React.ComponentProps<'div'> & VariantProps<typeof alertVariants>) {
   return (
     <div
       data-slot="alert"
-      role="alert"
+      data-variant={variant}
+      role={variant === 'destructive' ? 'alert' : 'status'}
       className={cn(alertVariants({ variant }), className)}
       {...props}
     />
@@ -38,10 +41,7 @@ function AlertTitle({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="alert-title"
-      className={cn(
-        'col-start-2 line-clamp-1 min-h-4 font-medium tracking-tight',
-        className,
-      )}
+      className={cn('col-start-2 font-display text-title-md', className)}
       {...props}
     />
   )
@@ -55,7 +55,7 @@ function AlertDescription({
     <div
       data-slot="alert-description"
       className={cn(
-        'col-start-2 grid justify-items-start gap-1 text-sm text-muted-foreground [&_p]:leading-relaxed',
+        'col-start-2 grid justify-items-start gap-1 text-muted-foreground',
         className,
       )}
       {...props}

@@ -1,6 +1,6 @@
 # Plunderverse component library plan
 
-Start with **Button** in `plunderverse.client/src/components/base/button.tsx`. Review one entry at a time in the [development Home catalog](http://localhost:3000/#components). The first 23 entries are existing primitives to inspect and adapt. The remaining 47 are proposed compositions. A check means the component has been reviewed in the Plunderverse theme, including its relevant states.
+Review one phase at a time in the [development Home catalog](http://localhost:3000/#components). The first 23 entries are existing primitives to inspect and adapt. The remaining 47 are proposed compositions. Check an entry after design approval.
 
 ## How we will work
 
@@ -35,7 +35,7 @@ Use named exports, kebab-case files and `#/` imports. Keep a one-use detail next
 - Use Lucide throughout, including the header, HUD, dice and form controls. Use 16–20 px icons in buttons and the HUD. Hide decorative icons and label icon-only controls.
 - Use Space Grotesk for headings and labels, Ubuntu for body and narrative, Space Mono for numbers and turns. Use the existing display, headline, title, body and label utilities. Desktop page headings are 38/44 px and mobile headings 28/34 px.
 - Use tonal surfaces and 1 px borders without drop shadows. Keep 32 px desktop and 16 px mobile gutters, 24 or 16 px card padding, 16 px between fields and 4 px between label and control. Use 6 px control corners, 8–12 px panels and pill-shaped badges.
-- **First review — Button.** Keep one solid primary per action group. Use blue `#8ED5FF` with `#38BDF8` hover. Stitch calls the bordered surface action secondary. Reconcile the current amber `secondary` with `outline` after checking base callers. Reserve amber `#FFB95F` for credits and warnings. Destructive actions use a tinted red surface and `#FFB4AB` text, becoming solid on hover. Check default, hover, pressed, focus-visible, disabled and loading, including icon-only controls and long labels. Preserve the accessible name and block repeated activation while busy.
+- **Button hierarchy.** Keep one solid primary per action group. Use blue `#8ED5FF` with `#38BDF8` hover. Use `secondary` for the bordered surface action. The existing `outline` variant keeps the same appearance for shadcn callers. Reserve amber `#FFB95F` for credits, warnings and point counts. Destructive actions use a tinted red surface and `#FFB4AB` text, becoming solid on hover. Check default, hover, pressed, focus-visible, disabled and loading, including icon-only controls and long labels. Preserve the accessible name and block repeated activation while busy.
 - Use 384 px confirmations, 448 px account and auth dialogs, 672 px template forms and a 320 px right sheet as desktop targets. Fit overlays to the viewport, allow long forms to scroll and keep close and submit actions reachable with the mobile keyboard open.
 
 ## Build checklist
@@ -43,6 +43,8 @@ Use named exports, kebab-case files and `#/` imports. Keep a one-use detail next
 Follow the groups in order. Within a group, review the entries from top to bottom. Reuse an existing primitive as-is when it already passes review.
 
 ### 1. Base controls · `components/base/`
+
+**Ready for design review.** Start at [Button](http://localhost:3000/#control-button) and switch between Ready, Disabled and Loading. Compare both [Card](http://localhost:3000/#control-card) densities, open [Tooltip](http://localhost:3000/#control-tooltip) by keyboard or touch and trigger the loading-to-success sequence in [Toaster](http://localhost:3000/#control-toaster). All examples use local data. The checkboxes below track approval.
 
 - [ ] **Button** — Primary, secondary, ghost, destructive and icon sizes. Verify all interaction states first.
 - [ ] **Spinner** — Pending actions and inline progress with an accessible label.
@@ -55,7 +57,7 @@ Follow the groups in order. Within a group, review the entries from top to botto
 - [ ] **Alert** — Inline information, success, warning and error messages.
 - [ ] **Empty** — No results or no campaigns, with an optional action.
 - [ ] **Skeleton** — Initial loading placeholder that reserves space.
-- [ ] **Toaster** — Transient feedback. Keep errors that require action visible inline.
+- [ ] **Toaster** — Transient feedback appears at the bottom right by default and at the top center below 768 px. Keep errors that require action visible inline.
 
 ### 2. Fields and overlays · `components/base/`
 
