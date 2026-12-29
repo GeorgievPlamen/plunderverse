@@ -44,22 +44,24 @@ Follow the groups in order. Within a group, review the entries from top to botto
 
 ### 1. Base controls · `components/base/`
 
-**Ready for design review.** Start at [Button](http://localhost:3000/#control-button) and switch between Ready, Disabled and Loading. Compare both [Card](http://localhost:3000/#control-card) densities, open [Tooltip](http://localhost:3000/#control-tooltip) by keyboard or touch and trigger the loading-to-success sequence in [Toaster](http://localhost:3000/#control-toaster). All examples use local data. The checkboxes below track approval.
+**Reviewed.** Start at [Button](http://localhost:3000/#control-button) and switch between Ready, Disabled and Loading. Compare both [Card](http://localhost:3000/#control-card) densities, open [Tooltip](http://localhost:3000/#control-tooltip) by keyboard or touch and trigger the loading-to-success sequence in [Toaster](http://localhost:3000/#control-toaster). All examples use local data.
 
-- [ ] **Button** — Primary, secondary, ghost, destructive and icon sizes. Verify all interaction states first.
-- [ ] **Spinner** — Pending actions and inline progress with an accessible label.
-- [ ] **Badge** — Tonal statuses, counts, level points and source labels.
-- [ ] **Card** — Low surface, compact or regular padding, header, body and footer.
-- [ ] **Separator** — Subtle boundaries between content groups.
-- [ ] **Avatar** — Portrait or initials with a fallback for missing art.
-- [ ] **Progress** — Labelled HP and XP meters with current and maximum values.
-- [ ] **Tooltip** — Short explanations available on hover and keyboard focus.
-- [ ] **Alert** — Inline information, success, warning and error messages.
-- [ ] **Empty** — No results or no campaigns, with an optional action.
-- [ ] **Skeleton** — Initial loading placeholder that reserves space.
-- [ ] **Toaster** — Transient feedback appears at the bottom right by default and at the top center below 768 px. Keep errors that require action visible inline.
+- [x] **Button** — Primary, secondary, ghost, destructive and icon sizes. Verify all interaction states first.
+- [x] **Spinner** — Pending actions and inline progress with an accessible label.
+- [x] **Badge** — Tonal statuses, counts, level points and source labels.
+- [x] **Card** — Low surface, compact or regular padding, header, body and footer.
+- [x] **Separator** — Subtle boundaries between content groups.
+- [x] **Avatar** — Portrait or initials with a fallback for missing art.
+- [x] **Progress** — Labelled HP and XP meters with current and maximum values.
+- [x] **Tooltip** — Short explanations available on hover and keyboard focus.
+- [x] **Alert** — Inline information, success, warning and error messages.
+- [x] **Empty** — No results or no campaigns, with an optional action.
+- [x] **Skeleton** — Initial loading placeholder that reserves space.
+- [x] **Toaster** — Transient feedback appears at the bottom right by default and at the top center below 768 px. Keep errors that require action visible inline.
 
 ### 2. Fields and overlays · `components/base/`
+
+**Ready for design review.** Open [Phase 2](http://localhost:3000/#phase-2) below Home. Correct the invalid email and enter an opening scene. Use Space to toggle supplies, arrow keys to change captains and tabs, and Escape to dismiss the account menu. Compare both dialog sizes, cancel or confirm the sample action, and open the sheet at phone and desktop widths. The examples only change local preview state.
 
 - [ ] **Label** — Connect a visible label to its control.
 - [ ] **Input** — Text, email and password with focus, invalid, read-only and disabled states.

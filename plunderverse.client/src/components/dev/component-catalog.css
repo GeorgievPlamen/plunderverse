@@ -1,0 +1,6 @@
+/* Keep the floating Devtools launcher clear of modal content on small screens. */
+body:has([role='dialog'], [role='alertdialog'])
+  [data-testid='tanstack_devtools']
+  > button[data-tsd-control] {
+  visibility: hidden;
+}
