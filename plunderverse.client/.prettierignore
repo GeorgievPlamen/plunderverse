@@ -1,3 +1,9 @@
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
+.cloudflare/
+.tanstack/
+.wrangler/
+dist/
+dist-ssr/
+src/routeTree.gen.ts

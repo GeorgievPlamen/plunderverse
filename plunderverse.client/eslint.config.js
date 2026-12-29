@@ -15,6 +15,15 @@ export default [
     },
   },
   {
-    ignores: ['eslint.config.js', 'prettier.config.js'],
+    ignores: [
+      '.cloudflare/**',
+      '.tanstack/**',
+      '.wrangler/**',
+      'dist/**',
+      'dist-ssr/**',
+      'src/routeTree.gen.ts',
+      'eslint.config.js',
+      'prettier.config.js',
+    ],
   },
 ]
