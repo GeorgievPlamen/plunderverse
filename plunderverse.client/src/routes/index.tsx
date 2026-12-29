@@ -11,6 +11,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from '#/components/base/dialog'
+import { ComponentCatalog } from '#/components/dev/component-catalog'
 
 export const Route = createFileRoute('/')({ component: Home })
 
@@ -21,6 +22,15 @@ const features = [
 ]
 
 function Home() {
+  return (
+    <>
+      <HomeMockup />
+      {import.meta.env.DEV && <ComponentCatalog />}
+    </>
+  )
+}
+
+function HomeMockup() {
   return (
     <div className="mx-auto flex min-h-dvh max-w-6xl flex-col gap-6 p-4 sm:gap-8 sm:px-page-margin sm:py-6">
       <header className="flex items-center justify-between gap-2 border-b pb-3 sm:pb-4">
